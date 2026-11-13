@@ -17,13 +17,13 @@ export const writeups = [
       Given several river types (Sources, Sinks, Flows, Splits, and Riverless) and a minimum of nine river tiles, \
       I needed to find the tile set maximizing the number of valid configurations, \
       while also ensuring no pair of tiles was disproportionately likely to end up adjacent. \n\
-      **Solution:** I solved this using a Monte Carlo simulation paired with a depth-first search to resolve rotation conflicts. \n\
+      **Solution:** I wrote a python script that ran a Monte Carlo simulation paired with a depth-first search to resolve rotation conflicts. \n\
       **Terrain:** I initially wanted to find real world topography data and place it into the tiles, \
       however that makes the edge connection difficult, therefore I opted for building a terrain generation tool. \
       This tool ensures that the terrain approaches the edge tangentially, gets cut down where rivers are, \
       and attempts to recreate realistic looking terrain. There is still work to be done to improve the erosion \
       calculation on the mountain terrain type to make the mountains look more realistic.',     
-    skills: ['Python', 'Combinatorics', 'Optimization', 'Visualization', 'Terrain Generation'],
+    skills: ['Python', 'Monte Carlo Simulation', 'Optimization', 'Terrain Generation'],
     gridWidth: 0.45, 
     media: [
       {
@@ -57,10 +57,11 @@ export const writeups = [
           rotationSpeed: 0.3,
           rotateAround: [0, 1, 0],
           initialEuler: [0.85, 0, 0],
-          waitMs: 2000,
+          waitMs: 3100,
           fadeMs: 600,
           colorMode: 'texture',
-          zoom: 2
+          zoom: 2,
+          compactText: true
         },
         x: 0.3, y: 0, width: 0.7, height: 0.6,
       },

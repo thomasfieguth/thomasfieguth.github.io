@@ -4,8 +4,12 @@ import styles from './ProgressionSlider.module.css'
 /**
  * AlphaSlider
  *
- * An N-stage slider that bounces back and forth rather than looping:
+ * An N-stage slider that, by default, bounces back and forth:
  *   0 → 1 → 2 → … → N-1 → N-2 → … → 1 → 0 → repeat
+ * With `loop`, it instead cycles forward, wrapping N-1 → 0:
+ *   0 → 1 → 2 → … → N-1 → 0 → 1 → …
+ * During the wrap the value runs N-1 → N (callers treat N as step 0 again,
+ * e.g. crossfading the last image into the first), then snaps to 0.
  *
  * Pauses at every integer stage for `waitMs` before animating to the next.
  * The controlled `value` prop is a fractional position in 0..N-1.
@@ -22,6 +26,7 @@ import styles from './ProgressionSlider.module.css'
  *   waitMs    number    — ms to hold at each integer stage
  *   fadeMs    number    — ms to animate between consecutive stages
  *   showLabels boolean  — render the label row above the track (default true)
+ *   loop      boolean   — cycle forward with wraparound instead of bouncing (default false)
  */
 export default function AlphaSlider({
   value,
@@ -31,6 +36,7 @@ export default function AlphaSlider({
   waitMs = 2500,
   fadeMs = 600,
   showLabels = true,
+  loop = false,
 }) {
   const count = labels.length
 
@@ -54,7 +60,7 @@ export default function AlphaSlider({
     phaseStart: null,
   })
 
-  // N-stage bounce: 0→1→…→N-1→N-2→…→0→repeat
+  // N-stage bounce (0→1→…→N-1→N-2→…→0) or, with `loop`, forward cycle (0→…→N-1→0)
   useEffect(() => {
     if (count <= 1) return
 
@@ -70,27 +76,29 @@ export default function AlphaSlider({
 
       if (s.phase === 'waiting') {
         if (elapsed >= waitMs) {
-          // Flip direction if we've hit an endpoint
+          // Flip direction if we've hit an endpoint (bounce mode only)
           const peek = s.stage + s.direction
-          if (peek < 0 || peek >= count) s.direction = -s.direction
+          if (!loop && (peek < 0 || peek >= count)) s.direction = -s.direction
           s.phase      = 'animating'
           s.phaseStart = now
         }
       } else {
         const t   = Math.min(elapsed / fadeMs, 1)
         const pos = s.stage + t * s.direction
-        onChangeRef.current(Math.max(0, Math.min(count - 1, pos)))
         if (t >= 1) {
-          s.stage      += s.direction
+          s.stage       = loop ? (s.stage + s.direction) % count : s.stage + s.direction
           s.phase       = 'waiting'
           s.phaseStart  = now
+          onChangeRef.current(s.stage)
+        } else {
+          onChangeRef.current(Math.max(0, Math.min(loop ? count : count - 1, pos)))
         }
       }
     }
 
     rafRef.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafRef.current)
-  }, [count, waitMs, fadeMs])
+  }, [count, waitMs, fadeMs, loop])
 
   // ── Drag interaction ──────────────────────────────────────────────────────────
 
@@ -123,10 +131,11 @@ export default function AlphaSlider({
     // than leaving it at the raw drag position until the next animation
     // frame reaches it.
     onChangeRef.current(curStage)
-    // Resume animation from current stage, heading toward the far end
+    // Resume animation from current stage — bounce heads toward the far
+    // end, loop always continues forward
     stateRef.current = {
       stage:      curStage,
-      direction:  curStage >= count - 1 ? -1 : 1,
+      direction:  !loop && curStage >= count - 1 ? -1 : 1,
       phase:      'waiting',
       phaseStart: null,
     }
@@ -134,7 +143,7 @@ export default function AlphaSlider({
       internalPausedRef.current   = false
       stateRef.current.phaseStart = performance.now()
     }, 800)
-  }, [count])
+  }, [count, loop])
 
   // ── Label click ───────────────────────────────────────────────────────────────
 
@@ -143,7 +152,7 @@ export default function AlphaSlider({
     onChangeRef.current(targetStage)
     stateRef.current = {
       stage:      targetStage,
-      direction:  targetStage >= count - 1 ? -1 : 1,
+      direction:  !loop && targetStage >= count - 1 ? -1 : 1,
       phase:      'waiting',
       phaseStart: null,
     }
@@ -151,11 +160,17 @@ export default function AlphaSlider({
       internalPausedRef.current   = false
       stateRef.current.phaseStart = performance.now()
     }, waitMs)
-  }, [count, waitMs])
+  }, [count, waitMs, loop])
 
-  // Thumb position as a % of track width (value is 0..N-1)
-  const thumbPct   = count > 1 ? `${(value / (count - 1)) * 100}%` : '0%'
-  const activeStage = Math.round(Math.max(0, Math.min(count - 1, value)))
+  // Thumb position as a % of track width (value is 0..N-1). During a loop
+  // wrap (value N-1..N) the thumb sweeps back from the end to the start in
+  // step with the last→first transition.
+  const max         = Math.max(1, count - 1)
+  const thumbValue  = value <= count - 1 ? value : max * (1 - (value - (count - 1)))
+  const thumbPct    = count > 1 ? `${(Math.max(0, thumbValue) / max) * 100}%` : '0%'
+  const activeStage = loop
+    ? Math.round(Math.max(0, Math.min(count, value))) % Math.max(1, count)
+    : Math.round(Math.max(0, Math.min(count - 1, value)))
 
   return (
     <div className={styles.container}>

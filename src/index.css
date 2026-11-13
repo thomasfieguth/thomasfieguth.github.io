@@ -86,6 +86,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Anchor targets (e.g. /projects/code#catan-tiles) stop below the fixed
+   navbar instead of under it. */
+section[id] {
+  scroll-margin-top: var(--navbar-height);
+}
+
 body {
   font-family: var(--font-base);
   font-size: var(--text-base);

@@ -53,20 +53,33 @@
 /* ─── Track ───────────────────────────────────────────────────────────────── */
 .track {
   position: relative;
+  /* 16px-tall hit area; the negative margin keeps its layout footprint at
+     zero. The visible 4px rail (::before), fill, thumb and ticks are all
+     centered on the same line (top: 50%) so they stay aligned. */
+  height: 16px;
+  margin: -8px 0;
+  cursor: pointer;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
   height: 4px;
+  transform: translateY(-50%);
   background-color: var(--color-border);
   border-radius: 2px;
-  cursor: pointer;
-  /* Extra vertical hit area */
-  padding: 8px 0;
-  margin: -8px 0;
+  pointer-events: none;
 }
 
 .fill {
   position: absolute;
-  top: 8px;   /* offset for the padding above */
+  top: 50%;
   left: 0;
   height: 4px;
+  transform: translateY(-50%);
   background-color: var(--color-accent);
   border-radius: 2px;
   pointer-events: none;
@@ -76,7 +89,7 @@
 /* ─── Thumb ───────────────────────────────────────────────────────────────── */
 .thumb {
   position: absolute;
-  top: 8px;
+  top: 50%;
   transform: translate(-50%, -50%);
   width: 14px;
   height: 14px;
@@ -94,7 +107,7 @@
 /* ─── Tick marks ──────────────────────────────────────────────────────────── */
 .tick {
   position: absolute;
-  top: 8px;
+  top: 50%;
   transform: translate(-50%, -50%);
   width: 4px;
   height: 4px;

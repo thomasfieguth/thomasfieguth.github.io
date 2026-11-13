@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import AlphaSlider from './AlphaSlider.jsx'
+import CompactProgression from './CompactProgression.jsx'
 import Lightbox from './Lightbox.jsx'
 import MediaFrame from './MediaFrame.jsx'
 import styles from './PhotoProgression.module.css'
@@ -8,7 +9,8 @@ import styles from './PhotoProgression.module.css'
  * PhotoProgression
  *
  * Displays a sequence of photos with crossfade transitions.
- * Auto-advances using a bounce pattern (via AlphaSlider): 0→1→…→N-1→…→0.
+ * Auto-advances in a forward cycle, crossfading the last photo back into
+ * the first: 0→1→…→N-1→0→…
  * Clicking the frame opens a lightbox with whichever photo was dominant
  * at that moment; auto-advance pauses while the lightbox is open.
  *
@@ -23,6 +25,9 @@ import styles from './PhotoProgression.module.css'
  *     maxWidth     string|number  — CSS max-width of the whole component
  *     maxHeight    string|number  — CSS max-height of the photo frame
  *     hideSlider   boolean — hide the docked slider; auto-advance still runs (default false)
+ *     compactText  boolean — replace the slider with a dot/progress bar and the
+ *                            current step's label (if any) crossfading above it
+ *                            (see CompactProgression)                   (default false)
  *   }
  *   maximumCutoffRatio, xMove, yMove  number?  — crop adjustments, passed
  *            straight through to MediaFrame for every step (see there). By
@@ -53,24 +58,44 @@ export default function PhotoProgression({
     maxWidth,
     maxHeight,
     hideSlider  = false,
+    compactText = false,
   } = config
 
-  // Fractional position 0..N-1, driven by AlphaSlider
+  // Slider mode: fractional position 0..N, driven by AlphaSlider (loop);
+  // N-1..N is the last→first wrap crossfade.
   const [position, setPosition] = useState(0)
+  // compactText mode: the two steps being blended + blend factor, driven by
+  // CompactProgression.
+  const [blend, setBlend] = useState({ from: 0, to: 0, fade: 1 })
   // Measured natural aspect ratio, used when aspectRatio === 'auto'
   const [autoAspect, setAutoAspect] = useState(null)
   // Snapshot of whichever image was dominant when the frame was clicked
   // (standalone fallback only — used when no `onOpen` is provided)
   const [lightboxStep, setLightboxStep] = useState(null)
 
+  const handleFrame = useCallback((next) => {
+    setBlend(prev => (
+      prev.from === next.from && prev.to === next.to && prev.fade === next.fade ? prev : next
+    ))
+  }, [])
+
   const count = steps.length
   if (count === 0) return null
 
   // Derive which two images to crossfade between and the blend factor
-  const clampedPos = Math.max(0, Math.min(count - 1, position))
-  const indexA     = Math.floor(clampedPos)
-  const indexB     = Math.min(indexA + 1, count - 1)
-  const alpha      = clampedPos - indexA   // 0 = fully A, 1 = fully B
+  let indexA, indexB, alpha   // alpha: 0 = fully A, 1 = fully B
+  if (compactText) {
+    const done = blend.fade >= 1
+    indexA = done ? blend.to : blend.from
+    indexB = blend.to
+    alpha  = done ? 0 : blend.fade
+  } else {
+    const clampedPos = Math.max(0, Math.min(count, position))
+    const floor      = Math.floor(clampedPos)
+    indexA = floor % count
+    indexB = (floor + 1) % count
+    alpha  = clampedPos - floor
+  }
 
   const imageA = steps[indexA]?.image
   const imageB = steps[indexB]?.image
@@ -90,6 +115,7 @@ export default function PhotoProgression({
 
   const frameAspectRatio = aspectRatio === 'auto' ? (autoAspect ?? '16 / 9') : aspectRatio
   const handleOpen = onOpen ? () => onOpen({ dominantIndex }) : () => setLightboxStep(steps[dominantIndex])
+  const effectivePaused = paused || lightboxStep !== null
 
   return (
     <div className={styles.wrapper} style={{ maxWidth }}>
@@ -132,18 +158,31 @@ export default function PhotoProgression({
         )}
       </div>
 
-      {/* Slider — kept mounted when hidden, since it drives the auto-advance */}
-      <div className={`${styles.sliderDock} ${hideSlider ? styles.hidden : ''}`}>
-        <AlphaSlider
-          value={position}
-          onChange={setPosition}
-          labels={steps.map(s => s.label)}
-          paused={paused || lightboxStep !== null}
-          waitMs={waitMs}
-          fadeMs={fadeMs}
-          showLabels={!compact}
-        />
-      </div>
+      {/* Controls — kept mounted when hidden, since they drive the auto-advance */}
+      {compactText ? (
+        <div className={`${styles.sliderDock} ${styles.sliderDockCompact} ${hideSlider ? styles.hidden : ''}`}>
+          <CompactProgression
+            labels={steps.map(s => s.label)}
+            onFrame={handleFrame}
+            paused={effectivePaused}
+            waitMs={waitMs}
+            fadeMs={fadeMs}
+          />
+        </div>
+      ) : (
+        <div className={`${styles.sliderDock} ${hideSlider ? styles.hidden : ''}`}>
+          <AlphaSlider
+            value={position}
+            onChange={setPosition}
+            labels={steps.map(s => s.label)}
+            paused={effectivePaused}
+            waitMs={waitMs}
+            fadeMs={fadeMs}
+            showLabels={!compact}
+            loop
+          />
+        </div>
+      )}
 
       {/* Lightbox — frozen on whichever photo was showing at click time.
           Standalone fallback only; unreachable when `onOpen` is provided. */}

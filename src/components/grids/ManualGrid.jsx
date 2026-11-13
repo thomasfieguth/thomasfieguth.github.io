@@ -26,6 +26,11 @@ const DOCK_TYPES = new Set([
 ])
 const DOCK_RESERVE_COMPACT = 40
 const DOCK_RESERVE_FULL = 76
+// config.compactText docks (CompactProgression): 12px padding top + bottom,
+// 8px dot row, 1px border — plus a 16px label line and 8px gap when any
+// step has a label.
+const DOCK_RESERVE_COMPACT_DOTS = 33
+const DOCK_RESERVE_COMPACT_TEXT = 57
 
 // Mirrors --lightbox-pad-top/--lightbox-pad-bottom in src/index.css — the
 // vertical space Overlay always reserves for its close button (top) and,
@@ -184,7 +189,12 @@ function computeItemDerived(item, width, height) {
   let mediaHeight = height
   // A photoProgression with hideSlider has no visible dock to reserve for.
   if (DOCK_TYPES.has(item.type) && !item.config?.hideSlider) {
-    mediaHeight = Math.max(1, height - (compact ? DOCK_RESERVE_COMPACT : DOCK_RESERVE_FULL))
+    let reserve = compact ? DOCK_RESERVE_COMPACT : DOCK_RESERVE_FULL
+    // compactText only applies to the step-based progressions, not gltfInternal
+    if (item.config?.compactText && item.type !== 'gltfInternal') {
+      reserve = item.steps?.some(s => s.label) ? DOCK_RESERVE_COMPACT_TEXT : DOCK_RESERVE_COMPACT_DOTS
+    }
+    mediaHeight = Math.max(1, height - reserve)
   }
   const ratioOverride = item.type === 'photo' || item.type === 'video' ? undefined : width / mediaHeight
   return { compact, ratioOverride }

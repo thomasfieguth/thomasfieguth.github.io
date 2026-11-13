@@ -32,7 +32,9 @@ function parseDescription(text) {
 /**
  * ProjectSection
  *
- * Every project renders in the same fixed order: title, date, skills,
+ * Every project renders in the same fixed order: title (with the date
+ * just to its right, wrapping below on narrow screens), a one-line
+ * "A · B · C" skills caption,
  * then a row pairing the media grid (left) with the description (right).
  * `project.gridWidth` (0..1, fraction of the row's width) sets the split;
  * defaults to DEFAULT_GRID_WIDTH. `project.layout: 'stacked'` instead puts
@@ -58,8 +60,10 @@ export default function ProjectSection({ project }) {
 
   return (
     <section id={project.id} className={styles.section}>
-      <h3 className={styles.title}>{project.title}</h3>
-      {project.date && <p className={styles.date}>{project.date}</p>}
+      <header className={styles.header}>
+        <h3 className={styles.title}>{project.title}</h3>
+        {project.date && <p className={styles.date}>{project.date}</p>}
+      </header>
 
       {project.skills?.length > 0 && (
         <ul className={styles.skills}>

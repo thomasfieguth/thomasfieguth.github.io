@@ -22,7 +22,7 @@ export const writeups = [
       Overall the axe is 13 inches head size and roughly 10 lbs. \n\
       **Edge retention:** The tip is the same mild steel as the rest of the skeleton, which is too soft to hold an edge for long, \
       so we heat treated it to increase its hardness.',
-    skills: ['CAD', 'Structural Design', 'Metalworking', 'Welding', 'Heat Treating'],
+    skills: ['CAD', 'Structural Design', 'Welding', 'Heat Treating'],
     media: [
       {
         type: 'photo',

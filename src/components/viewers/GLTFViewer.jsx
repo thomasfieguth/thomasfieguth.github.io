@@ -7,6 +7,7 @@ import useQuaternion from '../../hooks/useQuaternion.js'
 import usePinchZoom from '../../hooks/usePinchZoom.js'
 import ProgressionSlider from './ProgressionSlider.jsx'
 import AlphaSlider from './AlphaSlider.jsx'
+import CompactProgression from './CompactProgression.jsx'
 import { parseAspectRatio } from '../../utils/aspectRatio.js'
 import styles from './Viewer3D.module.css'
 
@@ -134,6 +135,10 @@ function projectToScreen(point3d, object, camera, w, h) {
  *   config.color      string  // hex color used when colorMode is 'uniform' (default '#C8A96E')
  *   config.zoom       number  // initial camera distance multiplier — >1 starts zoomed in
  *                             // (closer), <1 starts zoomed out (default 1)
+ *   config.compactText boolean // progression mode only: replace the slider with a
+ *                              // dot/progress bar and the current step's label (if
+ *                              // any) crossfading above it (see CompactProgression)
+ *                              // (default false)
  *
  *   hideControls        boolean  // suppress the docked slider + auto-advance (default false)
  *   compact             boolean  // hide step-name labels in the docked slider, keep the
@@ -176,6 +181,7 @@ export default function GLTFViewer({
     colorMode     = 'uniform',
     color         = MODEL_COLOR,
     zoom          = 1,
+    compactText   = false,
   } = config
 
   // ── Refs ──────────────────────────────────────────────────────────────
@@ -193,6 +199,8 @@ export default function GLTFViewer({
   const isDraggingRef  = useRef(false)
   const lastPointerRef = useRef({ x: 0, y: 0 })
   const dragDistanceRef = useRef(0)    // accumulated pointer travel — click vs. drag
+  const viewShiftRef    = useRef(null) // initial centering shift in NDC; null = not measured yet
+  const centerSizeRef   = useRef(new THREE.Vector2())
 
   // ── State ─────────────────────────────────────────────────────────────
   const [inView, setInView]                 = useState(false)
@@ -396,6 +404,7 @@ export default function GLTFViewer({
 
         flatMeshesRef.current = flatMeshes
         gltfScenesRef.current = gltfScenes
+        viewShiftRef.current = null
         applyStepVisibility(flatMeshes, stepIndex)
         if (mode === 'internal') applyInternalOpacity(flatMeshes, internalPos)
         setLoading(false)
@@ -583,6 +592,50 @@ export default function GLTFViewer({
     })
   }, [annotations])
 
+  // ── Initial screen centering ──────────────────────────────────────────
+  // The model is normalized around its 3D bounding-box center, but under
+  // perspective (especially zoomed in and tilted toward the camera) its
+  // on-screen silhouette doesn't land in the middle of the canvas. On the
+  // first frame only, project the visible vertices and pick a fixed 2D
+  // image shift that centers the silhouette; afterwards that same shift is
+  // just re-applied (so it survives resizes) — it never follows rotation.
+  const centerOnScreen = useCallback(() => {
+    const camera   = cameraRef.current
+    const renderer = rendererRef.current
+    if (!camera || !renderer) return
+
+    if (!viewShiftRef.current) {
+      sceneRef.current.updateMatrixWorld()
+      camera.updateMatrixWorld()
+      const v = new THREE.Vector3()
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+      flatMeshesRef.current.forEach(mesh => {
+        const pos = mesh.geometry?.attributes?.position
+        if (!mesh.visible || !pos) return
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(mesh.matrixWorld).project(camera)
+          if (v.x < minX) minX = v.x
+          if (v.x > maxX) maxX = v.x
+          if (v.y < minY) minY = v.y
+          if (v.y > maxY) maxY = v.y
+        }
+      })
+      if (minX === Infinity) return
+      viewShiftRef.current = { x: -(minX + maxX) / 2, y: -(minY + maxY) / 2 }
+    }
+
+    // NDC shift → pixel view offset (moving the view window left/down moves
+    // the image right/up)
+    const shift = viewShiftRef.current
+    const size = renderer.getSize(centerSizeRef.current)
+    if (!size.x || !size.y) return
+    camera.setViewOffset(
+      size.x, size.y,
+      -shift.x * size.x / 2, shift.y * size.y / 2,
+      size.x, size.y,
+    )
+  }, [])
+
   // ── Render loop ───────────────────────────────────────────────────────
   useEffect(() => {
     if (loading) return
@@ -599,6 +652,7 @@ export default function GLTFViewer({
         meshGroupRef.current.quaternion.copy(quaternionRef.current)
       }
 
+      centerOnScreen()
       rendererRef.current.render(sceneRef.current, cameraRef.current)
       drawAnnotations()
     }
@@ -607,7 +661,7 @@ export default function GLTFViewer({
     loop()
 
     return () => cancelAnimationFrame(rafRef.current)
-  }, [loading, rotationSpeed, rotateAround, applyAutoRotation, quaternionRef, drawAnnotations])
+  }, [loading, rotationSpeed, rotateAround, applyAutoRotation, quaternionRef, drawAnnotations, centerOnScreen])
 
   // ── Pointer handlers ──────────────────────────────────────────────────
   const onPointerDown = useCallback((e) => {
@@ -699,7 +753,22 @@ export default function GLTFViewer({
       )}
 
       {/* Progression slider */}
-      {mode === 'progression' && progressionStepsForSlider && !loading && !hideControls && (
+      {mode === 'progression' && progressionStepsForSlider && !loading && !hideControls && compactText && (
+        <div className={`${styles.sliderDock} ${styles.sliderDockCompact}`}>
+          {/* fadeMs=0: model steps switch instantly, so each step's
+              progress bar covers just its waitMs hold — same cadence as
+              the regular slider. */}
+          <CompactProgression
+            labels={steps.map(s => s.label)}
+            initialIndex={stepIndex}
+            onStep={handleStepChange}
+            paused={canvasDragging}
+            waitMs={waitMs}
+            fadeMs={0}
+          />
+        </div>
+      )}
+      {mode === 'progression' && progressionStepsForSlider && !loading && !hideControls && !compactText && (
         <div className={styles.sliderDock}>
           <ProgressionSlider
             steps={progressionStepsForSlider}

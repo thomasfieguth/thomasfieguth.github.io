@@ -83,6 +83,12 @@
   background-color: var(--color-surface);
 }
 
+/* Tighter padding for the compactText dot/progress bar. Kept in sync with
+   ManualGrid's DOCK_RESERVE_COMPACT_TEXT / DOCK_RESERVE_COMPACT_DOTS. */
+.sliderDockCompact {
+  padding: var(--space-3) var(--space-4);
+}
+
 /* ─── Fullscreen modal content ────────────────────────────────────────────── */
 .fullscreenContent {
   width: min(1400px, 90vw);

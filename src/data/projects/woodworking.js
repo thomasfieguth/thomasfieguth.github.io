@@ -49,7 +49,7 @@ export const writeups = [
       black walnut (forest), cherry (trees), birdseye maple (fields), padauk (garden), sapele (wildflowers), purpleheart (rivers and creeks), ebony (buildings), yellow poplar (grass), and white oak (floodplain). \n\
       **Process:** I used high-resolution elevation data with a custom Onshape feature I wrote that takes an STL file and a board thickness, then generates contour-shaped pieces sized to minimize wasted wood while staying self-supporting. \
       The piece is hollow underneath to save weight and material. Layers are just under an inch thick with a maximum height of 5 inches, giving at most 6 layers, though not directly stacked, and species of differing thickness don\'t align to the same heights. I am currently cutting the layers; they are not glued together yet.',
-    skills: ['CNC', 'CAD', 'Woodworking', 'FeatureScript'],
+    skills: ['CNC', 'CAD', 'OnShape FeatureScript', 'Woodworking'],
     media: [
       {
         type: 'gltfProgression',

@@ -54,7 +54,7 @@ const capstoneData = [
       and far enough to project into cuts the user had already made. The final iteration also minimized the distance \
       between the camera\'s and projector\'s optical origins to reduce projection error, and was designed with maintainability in mind, \
       keeping all bolts accessible for easy replacement and repair.',
-    skills: ['CAD', 'Iterative Design', 'CNC', 'Fabrication'],
+    skills: ['CAD', 'CNC', 'Fabrication', 'Iterative Design'],
     media: [
       {
         type: 'photo',
@@ -119,7 +119,7 @@ const capstoneData = [
       which were not included in the CAD file ICP used for comparison. \
       Significant effort also went into optimizing the algorithm itself to reliably find the correct origin every time.\n\
       **My part:** I helped build and debug the camera-to-projection pipeline that turns the zeroed point cloud into the projected colour map.',
-    skills: ['Depth Sensing', 'Point Cloud Processing', 'ICP', 'Python', 'Troubleshooting'],
+    skills: ['Python', 'Point Cloud Processing', 'ICP', 'Depth Sensing'],
     gridWidth: 0.2, 
     media: [
       {
@@ -146,7 +146,7 @@ const capstoneData = [
       the interface lets users adjust the colour map\'s palette and discretization, \
       ensuring the depth cues remain clear and distinguishable regardless of individual preference, \
       including for colourblind users.',
-    skills: ['Qt', 'Python'],
+    skills: ['Python', 'Qt'],
     gridWidth: 0.3, 
     media: [
       {

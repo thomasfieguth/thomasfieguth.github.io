@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Navbar from './components/layout/Navbar.jsx'
 import Footer from './components/layout/Footer.jsx'
 import PageMeta from './components/layout/PageMeta.jsx'
+import ScrollToHash from './components/layout/ScrollToHash.jsx'
 import TractorOverlay from './components/quirks/TractorOverlay.jsx'
 import { TractorQuirkProvider } from './context/TractorQuirkContext.jsx'
 import Home from './pages/Home.jsx'
@@ -24,6 +25,7 @@ export default function App() {
     <TractorQuirkProvider>
       <BrowserRouter>
         <PageMeta />
+        <ScrollToHash />
         <Navbar />
         <main>
           <Suspense fallback={null}>

@@ -11,7 +11,9 @@
  *   title  string  — Card / slide heading
  *   tag    string  — Short one-line label under the title on a grid card
  *   blurb  string  — Longer description under the title on a carousel slide
- *   to     string  — react-router path the whole card links to
+ *   to     string  — react-router path the whole card links to. May end
+ *                     in #<section id> to scroll to that project's section
+ *                     on the page (handled by ScrollToHash.jsx)
  *   thumb  string  — Small (~480px) image for a grid card
  *   image  string  — Larger (~1000px) image for a carousel slide. When a
  *                     card/slide has no image, it falls back to a
@@ -54,7 +56,7 @@ const featuredProjects = [
     title: 'Wooden Globe',
     tag: 'CNC · Woodworking',
     blurb: 'Spinning globe made from 2 different types of wood, 60 triangles, and 1 CNC.',
-    to: '/projects/woodworking',
+    to: '/projects/woodworking#globe',
     thumb: '/assets/images/projects/woodworking/globe_thumb.jpg',
     image: '/assets/images/projects/woodworking/globe_card.jpg',
   },
@@ -63,7 +65,7 @@ const featuredProjects = [
     title: 'Catan River Optimizer',
     tag: 'Python · Optimization',
     blurb: 'Maximizing unique board configurations with tiles with rivers. Additionally doing terrain generation',
-    to: '/projects/code',
+    to: '/projects/code#catan-tiles',
     thumb: '/assets/images/projects/code/mountains_riverless_v17_thumb.jpg',
     image: '/assets/images/projects/code/mountains_riverless_v17_card.jpg',
   },
@@ -72,7 +74,7 @@ const featuredProjects = [
     title: 'Stormbreaker Axe',
     tag: 'Structural design · Metalwork',
     blurb: 'Replica of Thor\'s Stormbreaker axe from Marvel',
-    to: '/projects/other',
+    to: '/projects/other#stormbreaker',
     thumb: '/assets/images/projects/other/stormbreaker_heat_treating_thumb.jpg',
     image: '/assets/images/projects/other/stormbreaker_heat_treating_card.jpg',
   },
