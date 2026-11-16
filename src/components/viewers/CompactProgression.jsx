@@ -120,19 +120,24 @@ export default function CompactProgression({
       <div className={styles.dots}>
         {labels.map((label, i) => {
           const active = i === view.index
+          const past   = i < view.index
           return (
             <button
               key={i}
               type="button"
-              className={`${styles.dot} ${active ? styles.dotActive : ''}`}
+              className={`${styles.dot} ${active ? styles.dotActive : ''} ${past ? styles.dotPast : ''}`}
               onClick={() => select(i)}
               aria-label={`Show ${label ?? `step ${i + 1}`}`}
               aria-current={active || undefined}
             >
-              {active && count > 1 && (
+              {/* Rendered on every dot so that when the active step is left
+                  for an earlier one (the N-1 → 0 wrap, or clicking back) its
+                  full bar fades out instead of unmounting instantly. Inactive
+                  dots park it at full width so the fade starts from full. */}
+              {count > 1 && (
                 <span
-                  className={styles.progress}
-                  style={{ transform: `scaleX(${view.progress})` }}
+                  className={`${styles.progress} ${active ? styles.progressOn : ''}`}
+                  style={{ transform: `scaleX(${active ? view.progress : 1})` }}
                 />
               )}
             </button>
