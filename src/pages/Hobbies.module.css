@@ -1,0 +1,36 @@
+.page {
+  padding-top: var(--navbar-height);
+  min-height: 100vh;
+}
+
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.title {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.description {
+  max-width: 100ch;
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-text-body);
+}
+
+@media (max-width: 800px) {
+  .section {
+    padding: var(--space-8) var(--space-4);
+  }
+}

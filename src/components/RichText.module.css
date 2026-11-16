@@ -1,0 +1,17 @@
+/* Bold lead-ins ("**Problem:** ...") that let a skimmer find each part. */
+.text strong {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.text p + p,
+.text ul + p {
+  margin-top: var(--space-4);
+}
+
+/* Lists sit tight under the paragraph that introduces them (no
+   paragraph gap above), but keep the normal gap before what follows. */
+.text ul {
+  list-style: disc;
+  padding-left: var(--space-6);
+}

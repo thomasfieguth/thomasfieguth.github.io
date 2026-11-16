@@ -31,6 +31,7 @@ const { default: capstoneSections, gridItems: capstoneGrid } = await load('src/d
 const woodworking = await load('src/data/projects/woodworking.js')
 const code = await load('src/data/projects/code.js')
 const other = await load('src/data/projects/other.js')
+const { default: hobbies } = await load('src/data/hobbies.js')
 
 // ─── HTML helpers ───────────────────────────────────────────────────────────
 
@@ -67,6 +68,7 @@ const nav = `<nav>${list([
   link('/projects/woodworking', 'Woodworking & CNC'),
   link('/projects/code', 'Code'),
   link('/projects/other', 'Other Projects'),
+  link('/hobbies', 'Hobbies'),
 ])}</nav>`
 
 const contact = `<footer>${list(contactLinks.map((c) => link(c.href, c.label)))}</footer>`
@@ -134,6 +136,16 @@ const bodies = {
     '<h1>Other Projects</h1>',
     ...other.writeups.map(projectSection),
     captionList(other.gridItems),
+  ].join('\n'),
+
+  '/hobbies': [
+    '<h1>Hobbies</h1>',
+    ...hobbies.map((h) => [
+      `<section><h2>${esc(h.title)}</h2>`,
+      `<p>${esc(h.description)}</p>`,
+      list(h.images.map((i) => esc(i.caption))),
+      '</section>',
+    ].join('\n')),
   ].join('\n'),
 }
 

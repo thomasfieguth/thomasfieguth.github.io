@@ -18,6 +18,7 @@ const Capstone    = lazy(() => import('./pages/projects/Capstone.jsx'))
 const Woodworking = lazy(() => import('./pages/projects/Woodworking.jsx'))
 const Code        = lazy(() => import('./pages/projects/Code.jsx'))
 const Other       = lazy(() => import('./pages/projects/Other.jsx'))
+const Hobbies     = lazy(() => import('./pages/Hobbies.jsx'))
 const NotFound    = lazy(() => import('./pages/NotFound.jsx'))
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
               <Route path="/projects/woodworking" element={<Woodworking />} />
               <Route path="/projects/code"       element={<Code />} />
               <Route path="/projects/other"      element={<Other />} />
+              <Route path="/hobbies"             element={<Hobbies />} />
               <Route path="*"                    element={<NotFound />} />
             </Routes>
           </Suspense>

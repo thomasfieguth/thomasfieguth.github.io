@@ -12,17 +12,17 @@ export const writeups = [
     title: 'Catan River Tile Optimizer',
     date: 'April 2026 - Present',
     description:
-      '**Problem:** I am in the process of creating a custom Catan board where rivers run continuously across tile edges, \
-      either terminating at the board\'s outer boundary or connecting to a river edge on an adjacent tile. \
-      Given several river types (Sources, Sinks, Flows, Splits, and Riverless) and a minimum of nine river tiles, \
-      I needed to find the tile set maximizing the number of valid configurations, \
-      while also ensuring no pair of tiles was disproportionately likely to end up adjacent. \n\
-      **Solution:** I wrote a python script that ran a Monte Carlo simulation paired with a depth-first search to resolve rotation conflicts. \n\
-      **Terrain:** I initially wanted to find real world topography data and place it into the tiles, \
-      however that makes the edge connection difficult, therefore I opted for building a terrain generation tool. \
-      This tool ensures that the terrain approaches the edge tangentially, gets cut down where rivers are, \
-      and attempts to recreate realistic looking terrain. There is still work to be done to improve the erosion \
-      calculation on the mountain terrain type to make the mountains look more realistic.',     
+      '**Problem:** I am in the process of creating a custom Catan board where rivers run continuously across tile edges, ' +
+      'either terminating at the board\'s outer boundary or connecting to a river edge on an adjacent tile. ' +
+      'Given several river types (Sources, Sinks, Flows, Splits, and Riverless) and a minimum of nine river tiles, ' +
+      'I needed to find the tile set maximizing the number of valid configurations, ' +
+      'while also ensuring no pair of tiles was disproportionately likely to end up adjacent. \n' +
+      '**Solution:** I wrote a python script that ran a Monte Carlo simulation paired with a depth-first search to resolve rotation conflicts. \n' +
+      '**Terrain:** I initially wanted to find real world topography data and place it into the tiles, ' +
+      'however that makes the edge connection difficult, therefore I opted for building a terrain generation tool. ' +
+      'This tool ensures that the terrain approaches the edge tangentially, gets cut down where rivers are, ' +
+      'and attempts to recreate realistic looking terrain. There is still work to be done to improve the erosion ' +
+      'calculation on the mountain terrain type to make the mountains look more realistic.',     
     skills: ['Python', 'Monte Carlo Simulation', 'Optimization', 'Terrain Generation'],
     gridWidth: 0.45, 
     media: [
@@ -78,18 +78,18 @@ export const writeups = [
     title: 'OnShape Engrave Feature',
     date: 'May 2025',
     description:
-      '**Background:** Onshape is an in-browser CAD system which has a language called FeatureScript. \
-      FeatureScript allows you to make custom tools to optimize your workflow or make parts that \
-      would be very difficult or impossible with the default CAD tools. \
-      I have used this tool extensively in many of my projects. \n\
-      **The feature:** This tool creates the profile that a V-bit would produce using an engrave toolpath on a CNC. \
-      This is useful for cutting out pockets that a larger bit would have missed. \
-      The window on the left shows the stages of the feature. Initially, it rounds the corners, \
-      then it adds a chamfer to straight lines and circles, and then it adds a chamfer to spline segments. \n \
-      **The hard part:** The last step is the most difficult because the spline has a variable corner radius, \
-      and if the corner goes from having a larger radius to a smaller radius than the chamfer radius, \
-      then this results in a self-intersecting spline, resulting in a failure. I had to create several \
-      workarounds to ensure that the spline never self-intersects. ',
+      '**Background:** Onshape is an in-browser CAD system which has a language called FeatureScript. ' +
+      'FeatureScript allows you to make custom tools to optimize your workflow or make parts that ' +
+      'would be very difficult or impossible with the default CAD tools. ' +
+      'I have used this tool extensively in many of my projects. \n' +
+      '**The feature:** This tool creates the profile that a V-bit would produce using an engrave toolpath on a CNC. ' +
+      'This is useful for cutting out pockets that a larger bit would have missed. ' +
+      'The window on the left shows the stages of the feature. Initially, it rounds the corners, ' +
+      'then it adds a chamfer to straight lines and circles, and then it adds a chamfer to spline segments. \n ' +
+      '**The hard part:** The last step is the most difficult because the spline has a variable corner radius, ' +
+      'and if the corner goes from having a larger radius to a smaller radius than the chamfer radius, ' +
+      'then this results in a self-intersecting spline, resulting in a failure. I had to create several ' +
+      'workarounds to ensure that the spline never self-intersects. ',
     skills: ['OnShape FeatureScript', 'Computational Geometry'],
     gridWidth: 0.35, 
     media: [

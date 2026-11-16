@@ -17,11 +17,12 @@
   align-items: baseline;
   column-gap: var(--space-8);
   row-gap: var(--space-1);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .title {
   font-size: var(--text-3xl);
+  line-height: 1.2;
   font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
 }
@@ -81,23 +82,7 @@
   line-height: 1.7;
 }
 
-/* Bold lead-ins ("**Problem:** ...") that let a skimmer find each part. */
-.description strong {
-  color: var(--color-text-primary);
-  font-weight: var(--weight-semibold);
-}
-
-.description p + p,
-.description ul + p {
-  margin-top: var(--space-4);
-}
-
-/* Lists sit tight under the paragraph that introduces them (no
-   paragraph gap above), but keep the normal gap before what follows. */
-.description ul {
-  list-style: disc;
-  padding-left: var(--space-6);
-}
+/* Paragraph / bullet / bold styling comes from RichText. */
 
 @media (max-width: 800px) {
   .body {

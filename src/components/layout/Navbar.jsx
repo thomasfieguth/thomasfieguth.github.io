@@ -21,7 +21,7 @@ const PROJECT_LINKS = [
   { to: '/projects/other',       label: 'Other Projects' },
 ]
 
-// Desktop: "Home" is a plain button; "Experience" and "Projects" are
+// Desktop: "Home" and "Hobbies" are plain buttons; "Experience" and "Projects" are
 // dropdowns, each active whenever the current route is under its prefix.
 const DROPDOWNS = [
   { id: 'experience', label: 'Experience', prefix: '/experience', links: EXPERIENCE_LINKS },
@@ -42,6 +42,7 @@ const MOBILE_LINKS = [
   { to: '/projects/woodworking', label: 'Projects - Woodworking' },
   { to: '/projects/code',        label: 'Projects - Code' },
   { to: '/projects/other',       label: 'Projects - Other' },
+  { to: '/hobbies',              label: 'Hobbies' },
 ]
 
 export default function Navbar() {
@@ -175,6 +176,17 @@ export default function Navbar() {
                 )}
               </li>
             ))}
+
+            <li>
+              <NavLink
+                to="/hobbies"
+                className={({ isActive }) =>
+                  isActive ? `${styles.link} ${styles.active}` : styles.link
+                }
+              >
+                Hobbies
+              </NavLink>
+            </li>
 
             <li>
               <a href={RESUME_HREF} target="_blank" rel="noopener noreferrer" className={styles.link}>

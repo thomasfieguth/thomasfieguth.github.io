@@ -1,11 +1,11 @@
 /**
  * imageAspectRatio.js
  *
- * Plain async image-dimension loader with a module-level cache, shared by
- * useImageAspectRatio (single-image hook usage) and JustifiedGrid (which
- * needs to batch-preload many images' ratios before it can pack rows —
- * something a per-item hook can't do, since hooks can't be called in a
- * loop over a dynamic item list).
+ * Plain async media-dimension loaders with a module-level cache, shared by
+ * useImageAspectRatio (single-image hook usage) and FeatureGrid (which
+ * needs several items' ratios before it can lay out, something a per-item
+ * hook can't do, since hooks can't be called in a loop over a dynamic
+ * item list).
  */
 const ratioCache = new Map()
 
@@ -43,6 +43,51 @@ export function loadImageAspectRatio(src, fallbackRatio = 4 / 3) {
 
     img.src = src
   })
+}
+
+/**
+ * Video counterpart of loadImageAspectRatio: reads videoWidth/videoHeight
+ * from the metadata alone (preload="metadata"), without downloading the
+ * whole file. Same cache, same never-rejects contract.
+ *
+ * @returns {Promise<{ratio: number, status: 'loaded'|'error'}>}
+ */
+export function loadVideoAspectRatio(src, fallbackRatio = 16 / 9) {
+  if (!src) return Promise.resolve({ ratio: fallbackRatio, status: 'error' })
+
+  const cached = ratioCache.get(src)
+  if (cached !== undefined) return Promise.resolve({ ratio: cached, status: 'loaded' })
+
+  return new Promise((resolve) => {
+    const video = document.createElement('video')
+    video.preload = 'metadata'
+    video.muted = true
+
+    const finish = (ratio, status) => {
+      ratioCache.set(src, ratio)
+      video.removeAttribute('src')
+      video.load()   // release the connection
+      resolve({ ratio, status })
+    }
+
+    video.onloadedmetadata = () => {
+      const ok = video.videoWidth > 0 && video.videoHeight > 0
+      finish(ok ? video.videoWidth / video.videoHeight : fallbackRatio, ok ? 'loaded' : 'error')
+    }
+    video.onerror = () => finish(fallbackRatio, 'error')
+
+    video.src = src
+  })
+}
+
+/**
+ * Natural ratio of whatever a media item shows: its `thumb` image if it
+ * has one, else its photo or video `src`.
+ */
+export function loadMediaAspectRatio(item, fallbackRatio = 4 / 3) {
+  if (item.thumb) return loadImageAspectRatio(item.thumb, fallbackRatio)
+  if (item.type === 'video') return loadVideoAspectRatio(item.src, fallbackRatio)
+  return loadImageAspectRatio(item.src, fallbackRatio)
 }
 
 /** Synchronous cache read — undefined if `src` hasn't resolved yet. */

@@ -49,6 +49,11 @@ export const pages = [
     title: `Other Projects · ${SITE_NAME}`,
     description: 'A structural Stormbreaker axe replica, welding, custom Lego sets and gingerbread builds.',
   },
+  {
+    path: '/hobbies',
+    title: `Hobbies · ${SITE_NAME}`,
+    description: 'What I get up to outside of engineering: cars, disc golf, fire and the outdoors.',
+  },
 ]
 
 export const notFoundMeta = {

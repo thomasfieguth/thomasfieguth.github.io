@@ -2,16 +2,12 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 3;
+  /* Same continuous height floor as Hero (see Hero.module.css). GoLHero
+     reads the stage's real height, so the canvas re-centres itself as
+     the shape changes. */
+  min-height: calc(130px + 2.5vw);
   overflow: hidden;
   background-color: var(--color-border);
-}
-
-/* Matches Hero's deeper phone crop. GoLHero reads the stage's real
-   height, so the canvas re-centres itself for either ratio. */
-@media (max-width: 800px) {
-  .stage {
-    aspect-ratio: 16 / 6;
-  }
 }
 
 .stageExpanded {

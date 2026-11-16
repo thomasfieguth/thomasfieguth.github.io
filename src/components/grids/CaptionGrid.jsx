@@ -16,6 +16,9 @@ import styles from './CaptionGrid.module.css'
  *
  * Props:
  *   items          CaptionGridItem[]
+ *   minTileWidth   number?  — smallest a tile may shrink to, in px, before
+ *                  the grid drops a column (default 160). Larger values
+ *                  give fewer, bigger tiles, e.g. the Hobbies page.
  *   onImageClick   ((src: string) => void)?  — forwarded to the Lightbox's
  *                  `onImageClick` (see Lightbox.jsx); no built-in behavior
  *   onImageChange  ((src: string | null) => void)?  — called whenever the
@@ -58,7 +61,7 @@ import styles from './CaptionGrid.module.css'
  * same size as every other tile, but isn't clickable and is excluded from
  * the lightbox sequence.
  */
-export default function CaptionGrid({ items = [], onImageClick, onImageChange }) {
+export default function CaptionGrid({ items = [], minTileWidth, onImageClick, onImageChange }) {
   // Left-to-right, top-to-bottom order — the sequence Left/Right arrow
   // keys step through in the lightbox. Placeholders and text-only items
   // have no real source.
@@ -74,7 +77,10 @@ export default function CaptionGrid({ items = [], onImageClick, onImageChange })
   if (items.length === 0) return null
 
   return (
-    <div className={styles.grid}>
+    <div
+      className={styles.grid}
+      style={minTileWidth ? { '--tile-min-width': `${minTileWidth}px` } : undefined}
+    >
       {items.map((item, i) => (
         <figure key={i} className={styles.item}>
           <div className={styles.media}>
