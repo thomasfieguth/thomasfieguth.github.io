@@ -63,17 +63,17 @@ const hobbies = [
     description:
       'I am quite passionate about cars, but I hate spending money, ' +
       'so I try to fix them myself whenever possible: \n' +
-      '- I oil sprayed the 1985 fiero to lengthen its lifespan\n' +
+      '- I oil sprayed the 1985 Fiero to lengthen its lifespan\n' +
       '- I rewelded the shock towers on my parent\'s beater car ' +
       'because it had fully rusted through and was bending a lot on every bump in the road\n' +
       '- I did a janky fix to an exhaust with many random parts I found at Canadian Tire, ' +
       'some C-clamps and some sheet metal as exhaust shielding\n' +
-      'I also recently bought a 1985 fiero because it looks cool, ' +
+      'I also recently bought a 1985 Fiero because it looks cool, ' +
       'and because old cars are actually repairable, unlike modern cars.',
   },
   // {
   //   id: 'disk-sport', 
-  //   title: 'Ultimate Frizbee + Disk Golf', 
+  //   title: 'Ultimate Frisbee + Disk Golf', 
   //   images: [
   //     placeholder(''),
   //     placeholder(''),
@@ -162,7 +162,7 @@ const hobbies = [
     description:
       'I like to be outdoors, rain, sun, or snow.\n' +
       'My favourite outdoor activities include:\n' + 
-      '- **Sports:** Frizbee, Disk Golf, Downhill Skiing, Cross Country Skiing, Spikeball, Volleyball, Skating, Biking\n' +
+      '- **Sports:** Frisbee, Disk Golf, Downhill Skiing, Cross Country Skiing, Spikeball, Volleyball, Skating, Biking\n' +
       '- **Wilderness:** Camping, Canoeing, Hiking\n' + 
       '- **Nature:** Sunsets, Animals, Stars', 
   },
