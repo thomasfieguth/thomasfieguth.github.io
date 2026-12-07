@@ -107,7 +107,9 @@
 
 @media (max-width: 800px) {
   .root {
-    --marquee-height: 130px;
+    /* Taller than desktop's 180px: on a narrow screen the strip has room
+       for only a couple of photos, so each one gets more size. */
+    --marquee-height: 220px;
     margin-bottom: var(--space-8);
   }
 
