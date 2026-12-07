@@ -102,6 +102,12 @@ const bodies = {
       ...paragraphs.map((p) => `<p>${esc(p)}</p>`),
       '</section>',
     ].join('\n')),
+    '<section><h2>Key Skills</h2>',
+    list(home.skillCards.map((c) =>
+      `<h3>${esc(c.title)}</h3><p>${esc(c.tools.join(' · '))}</p><p>${esc(c.proof)}</p>${link(c.link.to, c.link.label)}`)),
+    `<p>Also: ${esc(home.otherSkills.join(' · '))}</p>`,
+    `<p>Languages: ${esc(home.languages)}</p>`,
+    '</section>',
   ].join('\n'),
 
   ...Object.fromEntries(experienceData.map((job) => [`/experience/${job.id}`, [

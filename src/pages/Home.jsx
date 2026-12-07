@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom'
 // FeaturedGrid replaced the FeaturedProjects carousel; swap the import and
 // the <FeaturedGrid /> below back to restore it.
 import FeaturedGrid from '../components/home/FeaturedGrid.jsx'
 import contactLinks from '../data/contactLinks.js'
-import { highlights, skills, aboutSections } from '../data/home.js'
+import { highlights, skills, aboutSections, skillCards, otherSkills, languages } from '../data/home.js'
 import styles from './Home.module.css'
 
 // Contact buttons, pulled from the footer's contact links so the URLs
@@ -55,6 +56,28 @@ export default function Home() {
             ))}
           </div>
         ))}
+      </section>
+
+      <section className={styles.keySkills}>
+        <h2 className={styles.keySkillsTitle}>Key Skills</h2>
+        <ul className={styles.skillGrid}>
+          {skillCards.map(({ title, tools, proof, link }) => (
+            <li key={title}>
+              <Link to={link.to} className={styles.skillCard}>
+                <p className={styles.skillTools}>{tools.join(' · ')}</p>
+                <h3 className={styles.skillTitle}>{title}</h3>
+                <p className={styles.skillProof}>{proof}</p>
+                <span className={styles.skillLink}>{link.label} →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.extraLine}>
+          <span className={styles.extraLabel}>Also:</span> {otherSkills.join(' · ')}
+        </p>
+        <p className={styles.extraLine}>
+          <span className={styles.extraLabel}>Languages:</span> {languages}
+        </p>
       </section>
 
       <p className={styles.quirkHint}>There are 4 easter eggs hidden in this website, can you find them all?</p>
