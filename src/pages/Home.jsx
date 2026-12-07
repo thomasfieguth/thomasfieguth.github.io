@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 // FeaturedGrid replaced the FeaturedProjects carousel; swap the import and
 // the <FeaturedGrid /> below back to restore it.
 import FeaturedGrid from '../components/home/FeaturedGrid.jsx'
+import ImageMarquee from '../components/home/ImageMarquee.jsx'
 import contactLinks from '../data/contactLinks.js'
 import { highlights, skills, aboutSections, skillCards, otherSkills, languages } from '../data/home.js'
 import styles from './Home.module.css'
@@ -78,6 +79,11 @@ export default function Home() {
         <p className={styles.extraLine}>
           <span className={styles.extraLabel}>Languages:</span> {languages}
         </p>
+      </section>
+
+      <section className={styles.gallery}>
+        <h2 className={styles.galleryTitle}>Image Gallery</h2>
+        <ImageMarquee />
       </section>
 
       <p className={styles.quirkHint}>There are 4 easter eggs hidden in this website, can you find them all?</p>

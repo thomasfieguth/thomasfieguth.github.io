@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "node scripts/make-thumbs.mjs && vite build && node scripts/prerender.mjs",
+    "thumbs": "node scripts/make-thumbs.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.1",
+    "sharp": "^0.35.6",
     "vite": "^5.4.0"
   }
 }

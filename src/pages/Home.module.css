@@ -213,6 +213,24 @@
   color: var(--color-text-primary);
 }
 
+/* All Images Gallery: the scrolling photo strip (ImageMarquee) under Key
+   Skills. The title lines up with the Key Skills text; the strip itself
+   runs the full 1200px and fades out at its edges. */
+.gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--color-border);
+}
+
+.galleryTitle {
+  padding: 0 var(--space-8);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+
 .quirkHint {
   max-width: 1200px;
   margin: 0 auto;
@@ -255,6 +273,14 @@
 
   .skillCard {
     padding: var(--space-4);
+  }
+
+  .gallery {
+    padding-top: var(--space-8);
+  }
+
+  .galleryTitle {
+    padding: 0 var(--space-4);
   }
 
   .quirkHint {
