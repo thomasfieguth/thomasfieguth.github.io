@@ -1,13 +1,14 @@
-/* Endless photo strip in the All Images Gallery. Every image fills the
-   strip's height at its own aspect ratio (height: 100%, width: auto). The
-   track holds two identical groups and ImageMarquee.jsx slides it, wrapping
-   after one group's width. Each group ends with padding equal to the gap,
-   so that width includes the space between the last and first photo.
+/* Endless photo strip in the All Images Gallery: two rows on desktop, one
+   on phones. Every image fills its row's height at its own aspect ratio
+   (height: 100%, width: auto). Each row's track holds two identical groups
+   and ImageMarquee.jsx slides it, wrapping after one group's width. Each
+   group ends with padding equal to the gap, so that width includes the
+   space between the last and first photo.
 
    The arrows sit outside .marquee so its edge fade doesn't fade them too. */
 
 .root {
-  --marquee-height: 180px;
+  --marquee-row-height: 180px;
   --marquee-gap: var(--space-3);
 
   position: relative;
@@ -16,17 +17,24 @@
 }
 
 .marquee {
-  height: var(--marquee-height);
+  display: flex;
+  flex-direction: column;
+  gap: var(--marquee-gap);
   overflow: hidden;
   /* Fade the photos in and out at the edges instead of cutting them off. */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  /* Sideways finger moves drag the strip (ImageMarquee.jsx); vertical ones
+     still scroll the page. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .track {
   display: flex;
   width: max-content;
-  height: 100%;
+  height: var(--marquee-row-height);
   will-change: transform;
 }
 
@@ -53,17 +61,23 @@
   transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-.item:hover img,
 .item:focus-visible img {
   transform: scale(1.04);
 }
 
-.marquee:hover .item:not(:hover) img {
-  opacity: 0.75;
+/* Mouse only: on a touch screen :hover sticks after a tap. */
+@media (hover: hover) {
+  .item:hover img {
+    transform: scale(1.04);
+  }
+
+  .marquee:hover .item:not(:hover) img {
+    opacity: 0.75;
+  }
 }
 
 /* Back / ahead arrows: hidden until the mouse is over the strip (or one is
-   reached with Tab). */
+   reached with Tab), and not shown at all on touch screens. */
 .arrow {
   position: absolute;
   top: 50%;
@@ -98,24 +112,19 @@
   color: var(--color-accent);
 }
 
-/* Touch screens have no hover to reveal the arrows: always show them. */
+/* Touch screens swipe the strip instead (ImageMarquee.jsx). */
 @media (hover: none) {
   .arrow {
-    opacity: 1;
+    display: none;
   }
 }
 
 @media (max-width: 800px) {
   .root {
-    /* Taller than desktop's 180px: on a narrow screen the strip has room
-       for only a couple of photos, so each one gets more size. */
-    --marquee-height: 220px;
+    /* One row (ImageMarquee.jsx), taller than desktop's 180px rows: on a
+       narrow screen the strip has room for only a couple of photos, so each
+       one gets more size. */
+    --marquee-row-height: 220px;
     margin-bottom: var(--space-8);
-  }
-
-  .arrow {
-    width: 36px;
-    height: 36px;
-    font-size: var(--text-xl);
   }
 }
